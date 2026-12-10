@@ -22,6 +22,7 @@
   </a>
   <nav class="site-nav" aria-label="主导航">
     <a href="#notes">笔记</a>
+    <a href="#handouts">讲义</a>
     <a href="#visual">可视化</a>
     <a href="#chat">闲聊</a>
     <a href="#files">下载</a>
@@ -62,15 +63,29 @@
     <ol class="note-list">
       <li>
         <span class="note-year">2026</span>
-        <span class="note-title"><a href="files/ode.pdf">常微分方程讲义</a></span>
-        <span class="tag draft">AI主力我摸鱼，摸到一条皇带鱼</span>
-        <a class="note-dl" href="files/ode.pdf" download title="下载 PDF">PDF ↓</a>
-      </li>
-      <li>
-        <span class="note-year">2026</span>
         <span class="note-title"><a href="files/ode.pdf">代数二笔记</a></span>
         <span class="tag draft">正在更新，上课笔记</span>
         <a class="note-dl" href="files/algebra.pdf" download title="下载 PDF">PDF ↓</a>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== 讲义（PDF 讲义，可下载） ===== -->
+  <section id="handouts" class="block">
+    <div class="block-head">
+      <h2>讲义</h2>
+      <span class="block-tools">
+        <span class="hint">上课用的 PDF</span>
+        <a class="block-more" href="all.html?s=handouts">查看全部 →</a>
+      </span>
+    </div>
+
+    <ol class="note-list">
+      <li>
+        <span class="note-year">2026</span>
+        <span class="note-title"><a href="files/ode.pdf">常微分方程讲义</a></span>
+        <span class="tag draft">AI主力我摸鱼，摸到一条皇带鱼</span>
+        <a class="note-dl" href="files/ode.pdf" download title="下载 PDF">PDF ↓</a>
       </li>
       <li>
         <span class="note-year">202114514</span>
@@ -187,7 +202,7 @@
 
     /* 手写列表（笔记、可视化）超过 6 条也折叠 */
     var LIMIT = 6;
-    ['notes', 'visual'].forEach(function (id) {
+    ['handouts', 'notes', 'visual'].forEach(function (id) {
       var section = document.getElementById(id);
       if (!section) return;
       var list = section.querySelector('.note-list');

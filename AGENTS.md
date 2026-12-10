@@ -22,7 +22,7 @@
 ## 结构
 
 ```
-index.html            首页：hero、笔记、可视化、闲聊、资源、文件下载、关于
+index.html            首页：hero、讲义、笔记、可视化、闲聊、资源、文件下载、关于
 all.html              各区块的完整列表（?s=notes|visual|chat|files）
 chat.html             闲聊详情页（?f=文件名.md）
 assets/style.css      全部样式，颜色/字体在 :root 变量里
@@ -39,7 +39,7 @@ publish.bat           一键发布（git add / commit / push）
 
 首页每个区块最多 6 条（`LIMIT = 6`，在 index.html 末尾）：
 
-- **笔记 / 可视化**：手写 `<li>`，脚本给第 7 条起加 `is-extra`
+- **笔记 / 可视化 / 讲义**：手写 `<li>`，脚本给第 7 条起加 `is-extra`
   （CSS 隐藏），并在末尾插一条 `…… 查看全部 N 条 →` 指向 `all.html?s=xxx`
 - **闲聊 / 文件**：`Lists.renderChat/renderFiles(container, 6)` 直接只渲染 6 条
 - **all.html**：标题和静态列表都从 `index.html` 现取（`fetch` + `DOMParser`），
