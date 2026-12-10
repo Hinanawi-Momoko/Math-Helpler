@@ -176,6 +176,25 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .hint { font-size: 13px; color: var(--muted); font-family: var(--mono); }
 
+.block-tools { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.block-more {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.block-more:hover { text-decoration: none; border-bottom: 1px solid var(--accent); }
+
+.is-extra { display: none !important; }
+
+.more-row { border-bottom: 0 !important; padding: 14px 0 2px; }
+.more-row a {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--accent);
+}
+.more-row a:hover { text-decoration: none; border-bottom: 1px solid var(--accent); }
+
 /* ---------- 笔记列表 ---------- */
 .note-list { list-style: none; margin: 0; padding: 0; }
 

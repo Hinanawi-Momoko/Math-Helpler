@@ -105,9 +105,11 @@ files/
 
 ```
 index.html          首页（内容都在这一个文件里）
+all.html            各区块的「全部」页（?s=notes / visual / chat / files）
 chat.html           闲聊详情页
 chat/               闲聊 markdown 文章（YYYY-MM-DD-标题.md）
 assets/style.css    样式
+assets/lists.js     文件/闲聊列表渲染（首页和「全部」页共用）
 assets/md.js        markdown 渲染（自写，无外部依赖）
 assets/favicon.svg  标签页图标
 files/              放可下载的文件（自动出现在网页上）
@@ -115,6 +117,9 @@ publish.bat         双击发布
 AGENTS.md           项目记忆：给以后的自己/AI 看的交接说明
 .nojekyll           告诉 GitHub Pages 原样发布，不要用 Jekyll 处理
 ```
+
+> **首页每个区块最多显示 6 条**，超出的收成「…… 查看全部 N 条 →」，
+> 点进去是 `all.html` 的完整列表。这个 6 是脚本里的 `LIMIT`，想改就搜 `LIMIT = 6`。
 
 ---
 

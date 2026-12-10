@@ -23,8 +23,10 @@
 
 ```
 index.html            首页：hero、笔记、可视化、闲聊、资源、文件下载、关于
+all.html              各区块的完整列表（?s=notes|visual|chat|files）
 chat.html             闲聊详情页（?f=文件名.md）
 assets/style.css      全部样式，颜色/字体在 :root 变量里
+assets/lists.js       文件/闲聊列表渲染（首页与 all.html 共用）
 assets/md.js          自写的极简 Markdown 渲染器（无 CDN 依赖）
 assets/favicon.svg    图标
 chat/*.md             闲聊文章，文件名约定 YYYY-MM-DD-标题.md
@@ -32,6 +34,18 @@ files/**              可下载文件（PDF、html 等），支持一层子文�
 publish.bat           一键发布（git add / commit / push）
 .nojekyll / .gitattributes
 ```
+
+## 分页规则
+
+首页每个区块最多 6 条（`LIMIT = 6`，在 index.html 末尾）：
+
+- **笔记 / 可视化**：手写 `<li>`，脚本给第 7 条起加 `is-extra`
+  （CSS 隐藏），并在末尾插一条 `…… 查看全部 N 条 →` 指向 `all.html?s=xxx`
+- **闲聊 / 文件**：`Lists.renderChat/renderFiles(container, 6)` 直接只渲染 6 条
+- **all.html**：静态区块靠 `fetch('index.html')` + `DOMParser` 取原始 `<li>`
+  （运行时加的 `is-extra` 不在源码里，所以天然是完整列表）；
+  动态区块直接调 `Lists.renderXxx(container, 0)` 不设上限
+  - 注意：`all.html?s=files` 会把笔记里链接过的文件也列出来（完整视图）
 
 ## 页面里的三段 JS 各自做什么
 
