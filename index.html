@@ -183,6 +183,12 @@
     </div>
   </section>
 
+  <!-- ===== 底部的照片：把图放进 assets/ 就会自动出现（没有图这一块直接隐藏） ===== -->
+  <section class="fumo" id="fumo" hidden>
+    <img id="fumo-img" alt="fumo" loading="lazy">
+    <p class="fumo-cap">fumo fumo</p>
+  </section>
+
 </main>
 
 <footer class="site-foot">
@@ -219,6 +225,24 @@
       li.appendChild(a);
       list.appendChild(li);
     });
+  })();
+  /* 底部照片：assets/fumo.jpg|jpeg|png|webp|gif 里自动挑一个能用的 */
+  (function () {
+    var box = document.getElementById('fumo');
+    var img = document.getElementById('fumo-img');
+    if (!box || !img) return;
+
+    var names = ['fumo.jpg', 'fumo.jpeg', 'fumo.png', 'fumo.webp', 'fumo.gif'];
+    var i = 0;
+
+    img.addEventListener('error', function () {
+      i++;
+      if (i < names.length) img.src = 'assets/' + names[i];
+      else box.hidden = true;
+    });
+
+    img.addEventListener('load', function () { box.hidden = false; });
+    img.src = 'assets/' + names[0];
   })();
 </script>
 </body>

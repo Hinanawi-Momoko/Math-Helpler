@@ -22,7 +22,7 @@
 ## 结构
 
 ```
-index.html            首页：hero、讲义、笔记、可视化、闲聊、资源、文件下载、关于
+index.html            首页：hero、讲义、笔记、可视化、闲聊、资源、文件下载、关于、底部照片
 all.html              各区块的完整列表（?s=notes|visual|chat|files）
 chat.html             闲聊详情页（?f=文件名.md）
 assets/style.css      全部样式，颜色/字体在 :root 变量里

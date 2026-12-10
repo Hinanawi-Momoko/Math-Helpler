@@ -412,6 +412,30 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .post a { text-decoration: underline; text-underline-offset: 3px; }
 
+/* ---------- 底部照片 ---------- */
+.fumo {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px 8px;
+}
+.fumo[hidden] { display: none; }
+
+.fumo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+
+.fumo-cap {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
 /* ---------- 页脚 ---------- */
 .site-foot {
   max-width: var(--max);

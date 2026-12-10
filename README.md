@@ -99,6 +99,11 @@ files/
 **改配色 / 字体 / 宽度** → `assets/style.css` 最上面的 `:root { … }`，
 例如 `--accent` 是强调色，`--max` 是正文最大宽度。
 
+**在页面最下面放张照片** → 把图片放进 `assets/`，命名成 `fumo.jpg`
+（`.jpeg` `.png` `.webp` `.gif` 也都认，自动挑一个能用的），双击 `publish.bat`。
+没有图的时候这一块**自动隐藏**，不会出现破图。想换文案就改 `index.html` 里
+`class="fumo-cap"` 那一行。
+
 ---
 
 ## 五、文件结构
