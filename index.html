@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网站</title>
+<meta name="description" content="Some math resources — notes, problem sets and write-ups. 数学笔记、习题与札记。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="网站">
+<meta property="og:description" content="Some math resources — notes, problem sets and write-ups.">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-head">
+  <a class="brand" href="./">
+    <span class="brand-mark" aria-hidden="true">M</span>
+    <span class="brand-text">Math Helpler</span>
+  </a>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="#notes">笔记</a>
+    <a href="#resources">资源</a>
+    <a href="#about">关于</a>
+    <a class="gh" href="https://github.com/Hinanawi-Momoko/Math-Helpler" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ===== 首屏：改这里的名字和一句话介绍 ===== -->
+  <section class="hero">
+    <p class="eyebrow">Some Math Resources</p>
+    <h1>Hinanawi&nbsp;Momoko</h1>
+    <p class="lede">
+      学数学，他妈的真学不会啊<br>
+      <span class="muted">Notes, problem sets and write-ups — 主要是实分析、泛函分析与拓扑。</span>
+    </p>
+    <ul class="links">
+      <li><a href="https://github.com/Hinanawi-Momoko" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://github.com/Hinanawi-Momoko/Math-Helpler" target="_blank" rel="noopener">仓库</a></li>
+      <li><a href="mailto:hello@example.com">邮箱</a></li>
+    </ul>
+  </section>
+
+  <!-- ===== 笔记列表 ===== -->
+  <section id="notes" class="block">
+    <div class="block-head">
+      <h2>笔记</h2>
+      <span class="hint">连载中 · 持续补充</span>
+    </div>
+
+    <ol class="note-list">
+      <li>
+        <span class="note-year">2026</span>
+        <span class="note-title">实分析：Folland 习题札记</span>
+        <span class="tag draft">草稿</span>
+      </li>
+      <li>
+        <span class="note-year">2026</span>
+        <span class="note-title">Eberlein–Šmulian 定理：一个自包含的证明</span>
+        <span class="tag draft">草稿</span>
+      </li>
+      <li>
+        <span class="note-year">2026</span>
+        <span class="note-title">弱拓扑与紧性：几道习题的整理</span>
+        <span class="tag soon">待发布</span>
+      </li>
+      <li>
+        <span class="note-year">2026</span>
+        <span class="note-title">LaTeX 数学排版模板（可直接套用）</span>
+        <span class="tag soon">待发布</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== 资源卡片 ===== -->
+  <section id="resources" class="block">
+    <div class="block-head">
+      <h2>资源</h2>
+      <span class="hint">公开、免费、随便取用</span>
+    </div>
+
+    <div class="cards">
+      <a class="card" href="https://github.com/Hinanawi-Momoko/Math-Helpler" target="_blank" rel="noopener">
+        <h3>本仓库</h3>
+        <p>源码、PDF 与 LaTeX 源文件。</p>
+        <span class="more">打开仓库 →</span>
+      </a>
+      <a class="card" href="https://github.com/Hinanawi-Momoko" target="_blank" rel="noopener">
+        <h3>GitHub 主页</h3>
+        <p>其他项目与进行中的工作。</p>
+        <span class="more">去看看 →</span>
+      </a>
+      <div class="card static">
+        <h3>更新日志</h3>
+        <p>每次改动都记在这里。</p>
+        <span class="more muted">即将补充</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 关于 ===== -->
+  <section id="about" class="block">
+    <div class="block-head">
+      <h2>关于</h2>
+    </div>
+    <div class="prose">
+      <p>
+        这个站点用 GitHub Pages 托管，内容以数学笔记和习题解答为主。
+        写作原则很简单：<em>定义写清楚，证明不跳步，能算的例子就动手算一遍。</em>
+      </p>
+      <p class="muted">
+        发现错误或想讨论，欢迎开 issue，或者直接发邮件。
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>© <span id="year">2026</span> Hinanawi Momoko · 用 GitHub Pages 托管</p>
+  <p class="muted">除非特别说明，本站内容采用 CC BY-NC 4.0 许可。</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
