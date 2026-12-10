@@ -248,6 +248,64 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .prose em { font-style: italic; }
 .prose { max-width: 36em; }
 
+/* ---------- 文件下载 ---------- */
+.file-list { list-style: none; margin: 0 0 14px; padding: 0; }
+
+.file-list li + li { margin-top: 2px; }
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  transition: border-color .15s ease, background .15s ease;
+}
+.file-row:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.file-badge {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  padding: 3px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--bg-soft);
+  min-width: 42px;
+  text-align: center;
+}
+
+.file-name { flex: 1 1 auto; font-size: 15px; word-break: break-all; }
+.file-size { flex: none; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.file-dl { flex: none; font-size: 13px; font-family: var(--mono); color: var(--accent); }
+
+.file-empty {
+  padding: 16px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 14.5px;
+  text-align: center;
+}
+
+.file-note { font-size: 13.5px; margin: 0; }
+.file-note code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
 /* ---------- 页脚 ---------- */
 .site-foot {
   max-width: var(--max);
@@ -265,6 +323,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .site-foot { padding: 28px 20px 44px; }
   .note-list li { flex-wrap: wrap; gap: 4px 12px; }
   .site-nav { gap: 14px; font-size: 14px; }
+  .file-size { display: none; }
+  .file-row { gap: 9px; padding: 10px; }
 }
 
 /* ---------- 打印 ---------- */
