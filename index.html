@@ -56,6 +56,11 @@
     <ol class="note-list">
       <li>
         <span class="note-year">2026</span>
+        <span class="note-title"><a href="files/ode.pdf">常微分方程讲义</a></span>
+        <a class="note-dl" href="files/ode.pdf" download title="下载 PDF">PDF ↓</a>
+      </li>
+      <li>
+        <span class="note-year">2026</span>
         <span class="note-title">实分析：Folland 习题札记</span>
         <span class="tag draft">草稿</span>
       </li>
@@ -80,10 +85,10 @@
         <p>其他项目与进行中的工作。</p>
         <span class="more">去看看 →</span>
       </a>
-      <a class="card" href="files/ode.pdf" download>
-        <h3>常微分方程讲义</h3>
-        <p>一阶方程、存在唯一性、二阶线性、级数解。PDF · 1.5 MB</p>
-        <span class="more">下载 PDF ↓</span>
+      <a class="card" href="https://github.com/Hinanawi-Momoko/Math-Helpler/blob/main/README.md" target="_blank" rel="noopener">
+        <h3>使用说明</h3>
+        <p>怎么发布、怎么加文件，都写在 README 里。</p>
+        <span class="more">读一下 →</span>
       </a>
     </div>
   </section>
@@ -162,15 +167,22 @@
     }
 
     function render(items) {
+      var done = {};
+      var linked = document.querySelectorAll('.note-dl[href]');
+      for (var i = 0; i < linked.length; i++) {
+        done[decodeURIComponent(linked[i].getAttribute('href'))] = true;
+      }
+
       var files = items.filter(function (f) {
-        return f.type === 'file' && f.name.charAt(0) !== '.';
+        return f.type === 'file' && f.name.charAt(0) !== '.' && !done[f.path];
       });
       files.sort(function (a, b) { return a.name.localeCompare(b.name, 'zh'); });
 
       if (!files.length) {
-        message('还没有文件。把 PDF 丢进 files/ 文件夹，再双击 publish.bat 就行。');
+        list.style.display = 'none';
         return;
       }
+      list.style.display = '';
 
       list.innerHTML = '';
       files.forEach(function (f) {

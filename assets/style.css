@@ -181,7 +181,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .note-list li {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 14px;
   padding: 13px 0;
   border-bottom: 1px dashed var(--border);
@@ -191,6 +191,21 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .note-year { font-family: var(--mono); font-size: 12.5px; color: var(--muted); flex: none; }
 .note-title { flex: 1 1 auto; }
+.note-title a { color: var(--text); }
+.note-title a:hover { color: var(--accent); text-decoration: none; }
+
+.note-dl {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--accent);
+  white-space: nowrap;
+  transition: border-color .15s ease, background .15s ease;
+}
+.note-dl:hover { text-decoration: none; border-color: var(--accent); background: var(--accent-soft); }
 
 .tag {
   flex: none;
@@ -248,52 +263,51 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .prose em { font-style: italic; }
 .prose { max-width: 36em; }
 
-/* ---------- 文件下载 ---------- */
+/* ---------- 文件下载（与笔记同一套行样式） ---------- */
 .file-list { list-style: none; margin: 0 0 14px; padding: 0; }
-
-.file-list li + li { margin-top: 2px; }
 
 .file-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  padding: 13px 0;
+  border-bottom: 1px dashed var(--border);
   color: var(--text);
-  transition: border-color .15s ease, background .15s ease;
+  font-size: 16px;
 }
-.file-row:hover {
-  text-decoration: none;
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
+.file-list li:last-child .file-row { border-bottom: 0; }
+.file-row:hover { text-decoration: none; }
+.file-row:hover .file-name { color: var(--accent); }
+.file-row:hover .file-dl { border-color: var(--accent); background: var(--accent-soft); }
 
 .file-badge {
   flex: none;
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: .04em;
-  padding: 3px 7px;
-  border-radius: 5px;
-  border: 1px solid var(--border);
   color: var(--muted);
-  background: var(--bg-soft);
-  min-width: 42px;
-  text-align: center;
+  min-width: 34px;
 }
 
-.file-name { flex: 1 1 auto; font-size: 15px; word-break: break-all; }
+.file-name { flex: 1 1 auto; font-size: 16px; word-break: break-all; }
 .file-size { flex: none; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
-.file-dl { flex: none; font-size: 13px; font-family: var(--mono); color: var(--accent); }
+
+.file-dl {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--accent);
+  white-space: nowrap;
+  transition: border-color .15s ease, background .15s ease;
+}
 
 .file-empty {
-  padding: 16px 12px;
-  border: 1px dashed var(--border);
-  border-radius: 8px;
+  padding: 10px 0;
   color: var(--muted);
   font-size: 14.5px;
-  text-align: center;
 }
 
 .file-note { font-size: 13.5px; margin: 0; }
@@ -322,6 +336,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .block { padding: 38px 20px; }
   .site-foot { padding: 28px 20px 44px; }
   .note-list li { flex-wrap: wrap; gap: 4px 12px; }
+  .note-dl { padding: 3px 8px; font-size: 11.5px; }
   .site-nav { gap: 14px; font-size: 14px; }
   .file-size { display: none; }
   .file-row { gap: 9px; padding: 10px; }
