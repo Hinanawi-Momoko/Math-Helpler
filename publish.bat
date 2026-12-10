@@ -11,20 +11,19 @@ echo.
 git add -A
 
 git diff --cached --quiet
-if errorlevel 1 goto publish
-echo   No changes to publish.
-echo.
-pause
-exit /b 0
+if errorlevel 1 goto commit
+echo   No new changes.
+goto push
 
-:publish
+:commit
 echo   Committing changes...
 git commit -m "Update site"
 if errorlevel 1 goto fail
 
+:push
 echo.
-echo   Pushing to GitHub...
-git push
+echo   Uploading to GitHub...
+git push origin main
 if errorlevel 1 goto fail
 
 echo.
@@ -36,9 +35,10 @@ exit /b 0
 
 :fail
 echo.
-echo   [!] Failed. Usual reasons:
-echo       1. First run needs a GitHub login - a window will pop up
-echo       2. Network hiccup - just double-click this file again
+echo   [!] Upload FAILED.
+echo       Your changes are already saved in git, nothing is lost.
+echo       Just double-click this file again in a minute.
+echo       (It retries the upload even if nothing new changed.)
 echo.
 pause
 exit /b 1
