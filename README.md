@@ -2,76 +2,88 @@
 
 > Some math resources — 数学笔记、习题与札记。
 
-一个极简的静态站点，托管在 GitHub Pages 上。没有构建步骤、没有依赖、没有框架：
-只有 `index.html` 和一份 `assets/style.css`。
+线上地址：**https://hinanawi-momoko.github.io/Math-Helpler/**
 
-线上地址（开启 Pages 后生效）：
-
-**https://hinanawi-momoko.github.io/Math-Helpler/**
+极简静态站，没有框架、没有构建步骤：`index.html` + 一份 `assets/style.css` + 一个 `files/` 文件夹。
 
 ---
 
-## 怎么改内容
+## 一、日常更新：改完双击 `publish.bat`
 
-只需要会改文字，不需要懂编程。
+整个流程就三步：
 
-**改名字 / 一句话介绍 / 链接** → 打开 `index.html`，找到：
+1. 改 `index.html` 里的文字（记事本、VS Code 都行），**保存**
+2. 双击 `publish.bat`
+3. 等 1 分钟 → 刷新网页
+
+`publish.bat` 会自动做三件事：把改动记进 git、提交、推到 GitHub。
+推送成功后 GitHub Pages 会自动重新构建，通常 30 秒到 1 分钟生效。
+
+> **第一次双击会要求登录 GitHub**：弹出的窗口里选「Sign in with your browser」，
+> 浏览器里点一下授权即可。登录一次之后就不再问了。
+
+---
+
+## 二、加下载文件：丢进 `files/` 文件夹
+
+1. 把 PDF / 讲义 / 压缩包复制到 `G:\momoko\files\`
+2. 双击 `publish.bat`
+3. 刷新网页 →「文件下载」区块会自动列出这个文件（名字、大小、下载按钮）
+
+网页上的列表是**自动生成**的：页面用 GitHub 接口读取 `files/` 目录内容，
+所以你不需要改任何 HTML。删掉文件、改名也一样，发布后自动同步。
+
+支持任意类型（`.pdf` `.tex` `.zip` `.md` …），中文文件名也没问题。
+文件名以 `.` 开头的（例如 `.gitkeep`）不会显示。
+
+小提示：单个文件建议不超过 50 MB（GitHub 单文件限制 100 MB，仓库建议 1 GB 以内）。
+大文件更适合放网盘，这里放链接。
+
+---
+
+## 三、改内容
+
+**名字 / 一句话介绍 / 链接** → `index.html` 里找：
 
 ```html
 <h1>Hinanawi Momoko</h1>
 ```
 
-把里面的名字换成你的，下面的 `lede` 段落是介绍，`.links` 里是链接（GitHub、邮箱）。
+下面 `class="lede"` 那段是介绍；`class="links"` 里是 GitHub、仓库、邮箱三个链接。
 
-**加一条笔记** → 找到 `<ol class="note-list">`，复制一整段 `<li>…</li>`，
-改年份和标题，把它放到合适的位置：
+**加一条笔记** → 找 `<ol class="note-list">`，复制一整段 `<li>…</li>` 改字即可：
 
 ```html
 <li>
   <span class="note-year">2026</span>
   <span class="note-title">笔记标题写在这里</span>
-  <span class="tag draft">草稿</span>   <!-- 也可以删掉这行 -->
+  <span class="tag draft">草稿</span>   <!-- 不需要就删掉这行 -->
 </li>
 ```
 
-**改配色 / 字体** → 打开 `assets/style.css`，最上面 `:root { … }` 里全是变量，
-比如 `--accent` 是强调色（现在是一个 GitHub 蓝），`--max` 是正文最大宽度。
+**改配色 / 字体 / 宽度** → `assets/style.css` 最上面的 `:root { … }`，
+例如 `--accent` 是强调色，`--max` 是正文最大宽度。
 
 ---
 
-## 结构
+## 四、文件结构
 
 ```
-index.html          首页（全部内容都在这一个文件里）
+index.html          首页（内容都在这一个文件里）
+publish.bat         双击发布
 assets/style.css    样式
-assets/favicon.svg  浏览器标签页上的小图标
-.nojekyll           告诉 GitHub Pages 别用 Jekyll 处理，直接原样发布
+assets/favicon.svg  标签页图标
+files/              放可下载的文件（自动出现在网页上）
+.nojekyll           告诉 GitHub Pages 原样发布，不要用 Jekyll 处理
 ```
 
 ---
 
-## 发布到 GitHub Pages（两种方式，选一种）
+## 五、出问题时
 
-### A. 网页上点几下（不用装任何东西）
-
-1. 打开仓库 → **Settings** → 左侧 **Pages**
-2. **Source** 选 `Deploy from a branch`
-3. **Branch** 选 `main`，目录选 `/ (root)`，点 **Save**
-4. 等 1–2 分钟，刷新页面，顶部会出现网址：
-   `https://hinanawi-momoko.github.io/Math-Helpler/`
-
-### B. 用命令行
-
-```bash
-git clone https://github.com/Hinanawi-Momoko/Math-Helpler.git
-cd Math-Helpler
-# 把本目录的文件复制进去
-git add -A
-git commit -m "Add minimal site for GitHub Pages"
-git push
-```
-
-然后做上面 A 的第 2–4 步。
+- **双击后说 failed**：多半是没登录或网络抖动，再双击一次；仍失败就在窗口里看提示
+- **改了网页没变化**：GitHub 构建有延迟，等 1 分钟；还不行按 `Ctrl + F5` 强制刷新
+- **文件列表没更新**：列表有 10 分钟本地缓存，等一下或换个浏览器标签页再看
 
 ---
 
