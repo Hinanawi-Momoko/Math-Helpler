@@ -22,6 +22,8 @@
   </a>
   <nav class="site-nav" aria-label="主导航">
     <a href="#notes">笔记</a>
+    <a href="#visual">可视化</a>
+    <a href="#chat">闲聊</a>
     <a href="#files">下载</a>
     <a href="#resources">资源</a>
     <a href="#about">关于</a>
@@ -89,6 +91,22 @@
         <a class="note-dl" href="files/visual/cont_proof.html" download title="下载 PDF">html ↓</a>
       </li>
     </ol>
+  </section>
+
+  <!-- ===== 闲聊：chat/ 文件夹里的 markdown，自动列出 ===== -->
+  <section id="chat" class="block">
+    <div class="block-head">
+      <h2>闲聊</h2>
+      <span class="hint">想到什么写什么</span>
+    </div>
+
+    <ol class="note-list" id="chat-list" aria-live="polite">
+      <li class="file-empty">正在加载…</li>
+    </ol>
+
+    <p class="file-note muted">
+      往 <code>chat/</code> 里丢一个 <code>日期-标题.md</code>，双击 <code>publish.bat</code>，就会出现在上面。
+    </p>
   </section>
 
   <!-- ===== 资源卡片 ===== -->
@@ -300,6 +318,86 @@
       })
       .catch(function () {
         message('文件列表暂时没加载出来。可以直接打开仓库的 files/ 文件夹查看。');
+      });
+  })();
+  /* 闲聊列表：自动读取 chat/ 里的 markdown */
+  (function () {
+    var list = document.getElementById('chat-list');
+    if (!list) return;
+
+    var API = 'https://api.github.com/repos/Hinanawi-Momoko/Math-Helpler/contents/chat';
+    var CACHE_KEY = 'mh-chat-v1';
+    var CACHE_MS = 10 * 60 * 1000;
+
+    function render(items) {
+      var posts = items.filter(function (f) {
+        return f.type === 'file' && /\.md$/i.test(f.name);
+      });
+      posts.sort(function (a, b) { return b.name.localeCompare(a.name); });
+
+      if (!posts.length) {
+        list.innerHTML = '<li class="file-empty">还没有内容，往 chat/ 里加一个 .md 试试。</li>';
+        return;
+      }
+
+      list.innerHTML = '';
+      posts.forEach(function (f) {
+        var date = (f.name.match(/^(\d{4}-\d{2}-\d{2})/) || [])[1] || '';
+        var label = f.name.replace(/\.md$/i, '')
+          .replace(/^\d{4}-\d{2}-\d{2}-?/, '')
+          .replace(/-/g, ' ') || '未命名';
+        var href = 'chat.html?f=' + encodeURIComponent(f.name);
+
+        var li = document.createElement('li');
+        var y = document.createElement('span');
+        y.className = 'note-year';
+        y.textContent = date;
+
+        var t = document.createElement('span');
+        t.className = 'note-title';
+        var a = document.createElement('a');
+        a.href = href;
+        a.textContent = label;
+        t.appendChild(a);
+
+        var b = document.createElement('a');
+        b.className = 'note-dl';
+        b.href = href;
+        b.textContent = '阅读 →';
+
+        li.appendChild(y);
+        li.appendChild(t);
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+    }
+
+    function fromCache() {
+      try {
+        var raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        var obj = JSON.parse(raw);
+        if (Date.now() - obj.t < CACHE_MS && Array.isArray(obj.items)) return obj.items;
+      } catch (e) {}
+      return null;
+    }
+
+    var cached = fromCache();
+    if (cached) { render(cached); return; }
+
+    fetch(API, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) {
+        if (r.status === 404) return [];
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        var items = Array.isArray(data) ? data : [];
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), items: items })); } catch (e) {}
+        render(items);
+      })
+      .catch(function () {
+        list.innerHTML = '<li class="file-empty">闲聊列表没加载出来，直接看仓库的 chat/ 文件夹吧。</li>';
       });
   })();
 </script>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>闲聊 · Math Helpler</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-head">
+  <a class="brand" href="./">
+    <span class="brand-mark" aria-hidden="true">M</span>
+    <span class="brand-text">Math Helpler</span>
+  </a>
+  <nav class="site-nav" aria-label="导航">
+    <a href="index.html#chat">← 闲聊列表</a>
+    <a href="index.html">首页</a>
+    <a class="gh" href="https://github.com/Hinanawi-Momoko/Math-Helpler" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <article class="post" id="post">
+    <p class="muted">加载中…</p>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <p>© 2026 Hinanawi Momoko · 用 GitHub Pages 托管</p>
+</footer>
+
+<script src="assets/md.js"></script>
+<script>
+  (function () {
+    var post = document.getElementById('post');
+    var raw = new URLSearchParams(location.search).get('f') || '';
+
+    if (!/^[\w\u4e00-\u9fa5-]+\.md$/.test(raw)) {
+      post.innerHTML = '<p class="muted">没找到这一篇。回到 <a href="index.html#chat">闲聊列表</a> 看看。</p>';
+      return;
+    }
+
+    var date = (raw.match(/^(\d{4}-\d{2}-\d{2})/) || [])[1] || '';
+
+    fetch('chat/' + encodeURIComponent(raw))
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      })
+      .then(function (text) {
+        var title = (text.match(/^#\s+(.*)$/m) || [])[1];
+        if (title) document.title = title + ' · Math Helpler';
+
+        post.innerHTML = renderMarkdown(text);
+
+        if (date) {
+          var meta = document.createElement('p');
+          meta.className = 'post-meta';
+          meta.textContent = date;
+          post.insertBefore(meta, post.firstChild);
+        }
+      })
+      .catch(function () {
+        post.innerHTML = '<p class="muted">这篇加载失败了，可能文件不在 chat/ 里。' +
+                         '回到 <a href="index.html#chat">闲聊列表</a>。</p>';
+      });
+  })();
+</script>
+</body>
+</html>
