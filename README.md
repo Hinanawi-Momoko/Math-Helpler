@@ -52,15 +52,23 @@
 
 下面 `class="lede"` 那段是介绍；`class="links"` 里是 GitHub、仓库、邮箱三个链接。
 
-**加一条笔记** → 找 `<ol class="note-list">`，复制一整段 `<li>…</li>` 改字即可：
+**加一条笔记（带下载按钮）** → 找 `<ol class="note-list">`，复制一整段 `<li>…</li>`：
 
 ```html
 <li>
   <span class="note-year">2026</span>
-  <span class="note-title">笔记标题写在这里</span>
-  <span class="tag draft">草稿</span>   <!-- 不需要就删掉这行 -->
+  <span class="note-title"><a href="files/ode.pdf">常微分方程讲义</a></span>
+  <a class="note-dl" href="files/ode.pdf" download title="下载 PDF">PDF ↓</a>
 </li>
 ```
+
+右边那个 `PDF ↓` 就是下载按钮。没有文件的笔记，把最后一行换成状态标签即可：
+
+```html
+<span class="tag draft">草稿</span>
+```
+
+> 笔记里链接过的文件，会自动从下面的「文件下载」列表里去掉，不会重复出现。
 
 **改配色 / 字体 / 宽度** → `assets/style.css` 最上面的 `:root { … }`，
 例如 `--accent` 是强调色，`--max` 是正文最大宽度。
