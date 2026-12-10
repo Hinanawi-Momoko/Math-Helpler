@@ -42,10 +42,11 @@ publish.bat           一键发布（git add / commit / push）
 - **笔记 / 可视化**：手写 `<li>`，脚本给第 7 条起加 `is-extra`
   （CSS 隐藏），并在末尾插一条 `…… 查看全部 N 条 →` 指向 `all.html?s=xxx`
 - **闲聊 / 文件**：`Lists.renderChat/renderFiles(container, 6)` 直接只渲染 6 条
-- **all.html**：静态区块靠 `fetch('index.html')` + `DOMParser` 取原始 `<li>`
-  （运行时加的 `is-extra` 不在源码里，所以天然是完整列表）；
-  动态区块直接调 `Lists.renderXxx(container, 0)` 不设上限
-  - 注意：`all.html?s=files` 会把笔记里链接过的文件也列出来（完整视图）
+- **all.html**：标题和静态列表都从 `index.html` 现取（`fetch` + `DOMParser`），
+  所以**改首页不需要同步改 all.html**；动态区块直接调 `Lists.renderXxx(container, 0)`
+  - 只有**新增一个区块**时才要动 all.html：在 `KNOWN` 里加 `key: '显示名'`，
+    再在首页那个 section 的 `.block-head` 里加一个 `all.html?s=key` 链接
+  - `all.html?s=files` 会把笔记里链接过的文件也列出来（完整视图，符合预期）
 
 ## 页面里的三段 JS 各自做什么
 

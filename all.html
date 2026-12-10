@@ -46,7 +46,8 @@
   (function () {
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    var TITLES = {
+    /* 只用来兜底和判断「这个区块存在吗」；标题、内容都从 index.html 现取 */
+    var KNOWN = {
       notes: '笔记',
       visual: '可视化 Project',
       chat: '闲聊',
@@ -54,38 +55,30 @@
     };
 
     var key = new URLSearchParams(location.search).get('s') || '';
-    var title = TITLES[key];
     var list = document.getElementById('all-list');
     var count = document.getElementById('all-count');
+    var titleEl = document.getElementById('all-title');
 
-    if (!title) {
-      document.getElementById('all-title').textContent = '全部内容';
+    function showMenu() {
+      titleEl.textContent = '全部内容';
+      list.className = 'note-list';
       list.innerHTML = '';
-      Object.keys(TITLES).forEach(function (k) {
+      Object.keys(KNOWN).forEach(function (k) {
         var li = document.createElement('li');
         var a = document.createElement('a');
         a.href = 'all.html?s=' + k;
-        a.textContent = TITLES[k];
+        a.textContent = KNOWN[k];
         li.appendChild(a);
         list.appendChild(li);
       });
-      return;
     }
 
-    document.title = title + ' · 全部 · Math Helpler';
-    document.getElementById('all-title').textContent = title;
+    if (!KNOWN[key]) { showMenu(); return; }
 
     /* 文件行和笔记行是两种容器样式，别串味 */
     list.className = (key === 'files') ? 'file-list' : 'note-list';
 
-    /* 闲聊 / 文件下载：直接重新拉一遍，不设上限 */
-    if (key === 'chat' || key === 'files') {
-      if (key === 'chat') Lists.renderChat(list, 0);
-      else Lists.renderFiles(list, 0);
-      return;
-    }
-
-    /* 笔记 / 可视化：从首页 HTML 里取完整列表（首页那 6 条限制是运行时加的） */
+    /* 去首页把这一块的标题（以及手写列表）读出来 —— 单一数据源 */
     fetch('index.html')
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -94,8 +87,16 @@
       .then(function (html) {
         var doc = new DOMParser().parseFromString(html, 'text/html');
         var section = doc.getElementById(key);
-        var source = section && section.querySelector('.note-list');
+        var h2 = section && section.querySelector('h2');
 
+        applyTitle(h2 ? h2.textContent.trim() : KNOWN[key]);
+
+        /* 闲聊 / 文件下载：重新拉数据，不设上限 */
+        if (key === 'chat') { Lists.renderChat(list, 0); return; }
+        if (key === 'files') { Lists.renderFiles(list, 0); return; }
+
+        /* 笔记 / 可视化：直接搬 homepage 里的完整 <li>（首页那 6 条限制是运行时加的） */
+        var source = section && section.querySelector('.note-list');
         if (!source) {
           list.innerHTML = '<li class="file-empty">没有找到这一块内容。</li>';
           return;
@@ -108,8 +109,16 @@
         count.textContent = list.children.length + ' 条';
       })
       .catch(function () {
+        applyTitle(KNOWN[key]);
+        if (key === 'chat') { Lists.renderChat(list, 0); return; }
+        if (key === 'files') { Lists.renderFiles(list, 0); return; }
         list.innerHTML = '<li class="file-empty">加载失败，回 <a href="./">首页</a> 看看。</li>';
       });
+
+    function applyTitle(text) {
+      titleEl.textContent = text;
+      document.title = text + ' · 全部 · Math Helpler';
+    }
   })();
 </script>
 </body>
