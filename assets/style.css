@@ -310,6 +310,15 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-size: 14.5px;
 }
 
+.file-group {
+  margin: 16px 0 2px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+.file-group:first-child { margin-top: 0; }
+
 .file-note { font-size: 13.5px; margin: 0; }
 .file-note code {
   font-family: var(--mono);
